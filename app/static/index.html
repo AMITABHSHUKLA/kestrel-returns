@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel Dispatch Check</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1c2430; --mute:#5b6675; --line:#dde2e8; --accent:#1f5fbf;
+          --call:#b45309; --callbg:#fff4e5; --ship:#166534; --shipbg:#eaf7ee; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:16px 20px; border-bottom:1px solid var(--line); background:var(--card); }
+  header h1 { margin:0; font-size:18px; }
+  header p { margin:2px 0 0; color:var(--mute); font-size:13px; }
+  main { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:16px; padding:16px 20px; max-width:1100px; margin:0 auto; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; padding:16px; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap:10px 12px; }
+  label { display:flex; flex-direction:column; font-size:12px; color:var(--mute); gap:3px; }
+  input, select, textarea { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; color:var(--ink); background:#fff; width:100%; }
+  .full { grid-column: 1 / -1; }
+  .row { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+  button { font:inherit; padding:8px 14px; border-radius:6px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--accent); }
+  .verdict { font-size:22px; font-weight:700; padding:10px 14px; border-radius:8px; margin-bottom:10px; }
+  .verdict.CALL { background:var(--callbg); color:var(--call); }
+  .verdict.SHIP { background:var(--shipbg); color:var(--ship); }
+  .kv { display:flex; justify-content:space-between; border-bottom:1px dashed var(--line); padding:5px 0; }
+  .kv span:first-child { color:var(--mute); }
+  ul { padding-left:18px; margin:6px 0; }
+  li { margin:4px 0; }
+  .muted { color:var(--mute); font-size:13px; }
+  .err { color:#b91c1c; }
+  pre { background:#f1f3f6; padding:8px; border-radius:6px; overflow:auto; font-size:12px; max-height:220px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Kestrel dispatch check — returns risk</h1>
+  <p>Enter an order as the warehouse sees it at dispatch. The model says whether a Rs 45 confirmation call is worth making.</p>
+</header>
+<main>
+  <section class="card">
+    <form id="f" class="grid">
+      <label>Order ID<input name="order_id" value="KO-DEMO-1"></label>
+      <label>Placed at (IST)<input name="order_placed_at" value="2026-07-14 21:40"></label>
+      <label>Customer ID<input name="customer_id" value="KC105196"></label>
+      <label>SKU<select name="sku" id="sku"></select></label>
+      <label>Sales channel<select name="sales_channel"><option>app</option><option>web</option><option>marketplace</option><option>partner_outlet</option></select></label>
+      <label>Payment mode<select name="payment_mode"><option>prepaid_upi</option><option>prepaid_card</option><option>cod</option><option>emi</option></select></label>
+      <label>Discount %<input name="discount_pct" type="number" value="10"></label>
+      <label>Qty<input name="qty" type="number" value="1" min="1"></label>
+      <label>Order value (Rs)<input name="order_value_inr" type="number" step="0.01" value="15000"></label>
+      <label>Promised delivery days<input name="promised_delivery_days" type="number" value="5"></label>
+      <label>Delivery pincode<input name="delivery_pincode" value="411001"></label>
+      <label>Gift?<select name="is_gift"><option>N</option><option>Y</option></select></label>
+      <label>Customer prior orders<input name="customer_prior_orders" type="number" value="0"></label>
+      <label>Customer prior returns<input name="customer_prior_returns" type="number" value="0"></label>
+      <label class="full">Delivery note<input name="delivery_note" value=""></label>
+    </form>
+    <div class="row">
+      <button id="go">Check this order</button>
+      <button id="sample" class="ghost">Load a random recent order</button>
+    </div>
+    <p class="muted" id="status"></p>
+  </section>
+  <section class="card" id="out">
+    <p class="muted">Result appears here.</p>
+  </section>
+</main>
+<script>
+const form = document.getElementById('f');
+const out = document.getElementById('out');
+const statusEl = document.getElementById('status');
+const NUM = ['discount_pct','qty','order_value_inr','promised_delivery_days','customer_prior_orders','customer_prior_returns'];
+
+async function init() {
+  try {
+    const r = await fetch('/api/meta');
+    const m = await r.json();
+    const sel = document.getElementById('sku');
+    m.skus.forEach(s => { const o = document.createElement('option'); o.value = s.sku; o.textContent = s.sku + ' — ' + s.model_name; sel.appendChild(o); });
+    sel.value = 'KH-WP-02';
+  } catch (e) { statusEl.innerHTML = '<span class="err">Could not reach the service.</span>'; }
+}
+function record() {
+  const d = Object.fromEntries(new FormData(form).entries());
+  NUM.forEach(k => { d[k] = d[k] === '' ? null : Number(d[k]); });
+  return d;
+}
+function fill(rec) {
+  for (const [k, v] of Object.entries(rec)) { const el = form.elements[k]; if (el) el.value = v ?? ''; }
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+async function score() {
+  statusEl.textContent = 'Scoring…';
+  try {
+    const r = await fetch('/api/score', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(record()) });
+    const j = await r.json();
+    if (!r.ok) { statusEl.innerHTML = '<span class="err">' + esc(j.detail ? JSON.stringify(j.detail) : 'Error') + '</span>'; return; }
+    statusEl.textContent = '';
+    render(j);
+  } catch (e) { statusEl.innerHTML = '<span class="err">Service unreachable: ' + esc(e.message) + '</span>'; }
+}
+function render(j) {
+  const pct = (j.return_probability * 100).toFixed(1);
+  let h = `<div class="verdict ${j.action}">${j.action === 'CALL' ? 'Call before dispatch' : 'Ship as normal'}</div>`;
+  h += `<div class="kv"><span>Chance this order comes back</span><b>${pct}%</b></div>`;
+  h += `<div class="kv"><span>Typical order</span><span>${(j.base_rate*100).toFixed(1)}%</span></div>`;
+  h += `<div class="kv"><span>Expected saving from a call</span><b>Rs ${j.expected_call_saving_inr.toFixed(0)}</b></div>`;
+  h += `<div class="kv"><span>Call threshold</span><span>${(j.call_threshold*100).toFixed(1)}%</span></div>`;
+  h += `<h3 style="font-size:15px;margin:14px 0 4px">Why</h3><ul>` + j.reasons.map(r => `<li>${esc(r)}</li>`).join('') + `</ul>`;
+  if (j.data_warnings && j.data_warnings.length) {
+    h += `<h3 style="font-size:15px;margin:14px 0 4px">Data checks</h3><ul>` + j.data_warnings.map(r => `<li>${esc(r)}</li>`).join('') + `</ul>`;
+  }
+  if (j.note) h += `<p class="muted">${esc(j.note)}</p>`;
+  h += `<details><summary class="muted">Raw response</summary><pre>${esc(JSON.stringify(j, null, 2))}</pre></details>`;
+  out.innerHTML = h;
+}
+document.getElementById('go').addEventListener('click', e => { e.preventDefault(); score(); });
+document.getElementById('sample').addEventListener('click', async e => {
+  e.preventDefault();
+  const r = await fetch('/api/sample'); fill(await r.json()); score();
+});
+init();
+</script>
+</body>
+</html>

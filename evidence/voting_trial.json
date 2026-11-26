@@ -1,0 +1,53 @@
+{
+  "logistic alone": {
+    "auc": 0.7871,
+    "distinct_scores": 2105,
+    "orders_flagged": 670,
+    "returns_caught": 169,
+    "accuracy": 0.7286,
+    "call_net_saving_inr": 37872
+  },
+  "gbm alone": {
+    "auc": 0.7528,
+    "distinct_scores": 2102,
+    "orders_flagged": 655,
+    "returns_caught": 158,
+    "accuracy": 0.7253,
+    "call_net_saving_inr": 34120
+  },
+  "random_forest alone": {
+    "auc": 0.765,
+    "distinct_scores": 2083,
+    "orders_flagged": 713,
+    "returns_caught": 164,
+    "accuracy": 0.7037,
+    "call_net_saving_inr": 33925
+  },
+  "hard vote @0.5 (2 of 3)": {
+    "auc": 0.5853,
+    "distinct_scores": 4,
+    "orders_flagged": 39,
+    "returns_caught": 26,
+    "accuracy": 0.8909,
+    "call_net_saving_inr": 8710
+  },
+  "hard vote @11.2% (2 of 3)": {
+    "auc": 0.7331,
+    "distinct_scores": 4,
+    "orders_flagged": 680,
+    "returns_caught": 165,
+    "accuracy": 0.7201,
+    "call_net_saving_inr": 35812
+  },
+  "soft vote (average prob) @11.2%": {
+    "auc": 0.7764,
+    "distinct_scores": 2105,
+    "orders_flagged": 687,
+    "returns_caught": 165,
+    "accuracy": 0.7168,
+    "call_net_saving_inr": 35498
+  },
+  "always ship": {
+    "accuracy": 0.8848
+  }
+}

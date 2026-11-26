@@ -1,0 +1,548 @@
+{
+ "intercept": -2.559664732365302,
+ "cat": {
+  "family": {
+   "Air Fryer": {
+    "coef": 0.12877293016466365,
+    "freq": 0.14432597105864434
+   },
+   "Ceiling Fan": {
+    "coef": -0.5216159395133431,
+    "freq": 0.14575399847677076
+   },
+   "Induction Cooktop": {
+    "coef": -0.3086608865492518,
+    "freq": 0.14051789794364053
+   },
+   "Mixer Grinder": {
+    "coef": -0.4811084736685557,
+    "freq": 0.13813785224676314
+   },
+   "Robot Vacuum": {
+    "coef": 0.6480314147534681,
+    "freq": 0.14794364051789793
+   },
+   "Room Heater": {
+    "coef": 0.202049419782139,
+    "freq": 0.14518278750952018
+   },
+   "Water Purifier": {
+    "coef": 0.33258379860963383,
+    "freq": 0.13813785224676314
+   }
+  },
+  "payment_mode": {
+   "cod": {
+    "coef": 0.7868089354790108,
+    "freq": 0.3000761614623001
+   },
+   "emi": {
+    "coef": -0.2122643687172504,
+    "freq": 0.12166793602437166
+   },
+   "prepaid_card": {
+    "coef": -0.19315757361992736,
+    "freq": 0.20496953541507998
+   },
+   "prepaid_upi": {
+    "coef": -0.38133472956305886,
+    "freq": 0.3732863670982483
+   }
+  },
+  "sales_channel": {
+   "app": {
+    "coef": -0.047660691936558953,
+    "freq": 0.341012947448591
+   },
+   "marketplace": {
+    "coef": 0.2888154397190715,
+    "freq": 0.2731340441736481
+   },
+   "partner_outlet": {
+    "coef": -0.2789627851434712,
+    "freq": 0.12252475247524752
+   },
+   "web": {
+    "coef": 0.037860300939727747,
+    "freq": 0.26332825590251335
+   }
+  }
+ },
+ "num": {
+  "discount_pct": {
+   "coef": 0.25471059449530353,
+   "mean": 10.01570830159939,
+   "scale": 7.120203441061336
+  },
+  "promised_delivery_days": {
+   "coef": 0.44133818989846785,
+   "mean": 5.029226961157654,
+   "scale": 1.9232718012416536
+  },
+  "is_gift": {
+   "coef": 0.15034392638726418,
+   "mean": 0.06911652703731912,
+   "scale": 0.25365218849365095
+  },
+  "customer_prior_returns": {
+   "coef": 0.5602024618409223,
+   "mean": 0.18202589489718202,
+   "scale": 0.5453506394689663
+  },
+  "prior_return_rate": {
+   "coef": -0.1437724971368611,
+   "mean": 0.07648650854096398,
+   "scale": 0.21926169775489315
+  },
+  "has_prior_return": {
+   "coef": 0.14075556502268854,
+   "mean": 0.13185453160700686,
+   "scale": 0.33833254957468056
+  },
+  "shield": {
+   "coef": 0.40000595186811233,
+   "mean": 0.22153465346534654,
+   "scale": 0.41527948514143503
+  },
+  "net_value": {
+   "coef": 0.07747233858481083,
+   "mean": 8055.673767136329,
+   "scale": 7705.735109370349
+  }
+ },
+ "lookups": {
+  "payment_mode": {
+   "cod": [
+    0.1881,
+    3152
+   ],
+   "emi": [
+    0.0908,
+    1278
+   ],
+   "prepaid_card": [
+    0.0882,
+    2153
+   ],
+   "prepaid_upi": [
+    0.0768,
+    3921
+   ]
+  },
+  "family": {
+   "Air Fryer": [
+    0.1201,
+    1516
+   ],
+   "Ceiling Fan": [
+    0.0666,
+    1531
+   ],
+   "Induction Cooktop": [
+    0.0827,
+    1476
+   ],
+   "Mixer Grinder": [
+    0.0675,
+    1451
+   ],
+   "Robot Vacuum": [
+    0.195,
+    1554
+   ],
+   "Room Heater": [
+    0.1167,
+    1525
+   ],
+   "Water Purifier": [
+    0.1482,
+    1451
+   ]
+  },
+  "sales_channel": {
+   "app": [
+    0.1075,
+    3582
+   ],
+   "marketplace": [
+    0.1356,
+    2869
+   ],
+   "partner_outlet": [
+    0.0909,
+    1287
+   ],
+   "web": [
+    0.1117,
+    2766
+   ]
+  },
+  "promised_delivery_days": {
+   "1": [
+    0.0452,
+    177
+   ],
+   "2": [
+    0.0885,
+    678
+   ],
+   "3": [
+    0.074,
+    1445
+   ],
+   "4": [
+    0.0819,
+    2148
+   ],
+   "5": [
+    0.1102,
+    2059
+   ],
+   "6": [
+    0.1378,
+    1713
+   ],
+   "7": [
+    0.1525,
+    1187
+   ],
+   "8": [
+    0.1656,
+    640
+   ],
+   "9": [
+    0.2021,
+    287
+   ],
+   "10": [
+    0.2075,
+    106
+   ],
+   "11": [
+    0.3261,
+    46
+   ],
+   "12": [
+    0.2222,
+    18
+   ]
+  },
+  "is_gift": {
+   "0": [
+    0.1105,
+    9778
+   ],
+   "1": [
+    0.1653,
+    726
+   ]
+  },
+  "shield": {
+   "0": [
+    0.0938,
+    8177
+   ],
+   "1": [
+    0.1861,
+    2327
+   ]
+  },
+  "has_prior_return": {
+   "0": [
+    0.0906,
+    9119
+   ],
+   "1": [
+    0.27,
+    1385
+   ]
+  },
+  "no_address": {
+   "0": [
+    0.1133,
+    9656
+   ],
+   "1": [
+    0.125,
+    848
+   ]
+  },
+  "note_type": {
+   "call before delivery": [
+    0.1317,
+    638
+   ],
+   "customer requested morning slo": [
+    0.1116,
+    645
+   ],
+   "deliver after  pm": [
+    0.1107,
+    614
+   ],
+   "deliver after  pm ops for auto": [
+    0.0,
+    1
+   ],
+   "do not call whatsapp only": [
+    0.1046,
+    650
+   ],
+   "fragile  handle with care": [
+    0.0955,
+    670
+   ],
+   "gate_code": [
+    0.1201,
+    666
+   ],
+   "landmark": [
+    0.1245,
+    691
+   ],
+   "leave with security": [
+    0.1006,
+    656
+   ],
+   "neighbour": [
+    0.1016,
+    728
+   ],
+   "none": [
+    0.1213,
+    2589
+   ],
+   "office address weekdays only": [
+    0.1158,
+    665
+   ],
+   "ring twice": [
+    0.1155,
+    632
+   ],
+   "third floor no lift": [
+    0.1125,
+    658
+   ],
+   "third floor no lift revieweras": [
+    0.0,
+    1
+   ]
+  },
+  "disc_band": {
+   "0-10": [
+    0.1022,
+    6525
+   ],
+   "11-20": [
+    0.1243,
+    3090
+   ],
+   "21-30": [
+    0.1569,
+    720
+   ],
+   "31+": [
+    0.213,
+    169
+   ]
+  },
+  "prior_ret_band": {
+   "0": [
+    0.0906,
+    9119
+   ],
+   "1": [
+    0.1994,
+    1038
+   ],
+   "2": [
+    0.4081,
+    223
+   ],
+   "3": [
+    0.6129,
+    124
+   ]
+  }
+ },
+ "base_rate": 0.11424219345011424,
+ "n_train": 10504,
+ "costs": {
+  "RETURN_COST": 1150,
+  "CALL_COST": 45,
+  "CALL_PREVENTS": 0.35,
+  "HOLD_CANCEL": 0.12,
+  "CALL_THRESHOLD": 0.11180124223602485
+ },
+ "products": [
+  {
+   "sku": "KH-AF-01",
+   "family": "Air Fryer",
+   "model_name": "Kestrel Air Fryer Lite",
+   "list_price_inr": 5199,
+   "warranty_months": 12,
+   "launch_date": "2023-11-04"
+  },
+  {
+   "sku": "KH-AF-02",
+   "family": "Air Fryer",
+   "model_name": "Kestrel Air Fryer Pro",
+   "list_price_inr": 6499,
+   "warranty_months": 12,
+   "launch_date": "2023-09-07"
+  },
+  {
+   "sku": "KH-AF-03",
+   "family": "Air Fryer",
+   "model_name": "Kestrel Air Fryer Max",
+   "list_price_inr": 8773,
+   "warranty_months": 12,
+   "launch_date": "2024-02-02"
+  },
+  {
+   "sku": "KH-MG-01",
+   "family": "Mixer Grinder",
+   "model_name": "Kestrel Mixer Grinder Lite",
+   "list_price_inr": 3199,
+   "warranty_months": 24,
+   "launch_date": "2023-05-27"
+  },
+  {
+   "sku": "KH-MG-02",
+   "family": "Mixer Grinder",
+   "model_name": "Kestrel Mixer Grinder Pro",
+   "list_price_inr": 3999,
+   "warranty_months": 24,
+   "launch_date": "2023-09-20"
+  },
+  {
+   "sku": "KH-MG-03",
+   "family": "Mixer Grinder",
+   "model_name": "Kestrel Mixer Grinder Max",
+   "list_price_inr": 5398,
+   "warranty_months": 24,
+   "launch_date": "2024-12-09"
+  },
+  {
+   "sku": "KH-WP-01",
+   "family": "Water Purifier",
+   "model_name": "Kestrel Water Purifier Lite",
+   "list_price_inr": 11999,
+   "warranty_months": 12,
+   "launch_date": "2024-09-03"
+  },
+  {
+   "sku": "KH-WP-02",
+   "family": "Water Purifier",
+   "model_name": "Kestrel Water Purifier Pro",
+   "list_price_inr": 14999,
+   "warranty_months": 12,
+   "launch_date": "2023-11-19"
+  },
+  {
+   "sku": "KH-WP-03",
+   "family": "Water Purifier",
+   "model_name": "Kestrel Water Purifier Max",
+   "list_price_inr": 20248,
+   "warranty_months": 12,
+   "launch_date": "2023-10-16"
+  },
+  {
+   "sku": "KH-RV-01",
+   "family": "Robot Vacuum",
+   "model_name": "Kestrel Robot Vacuum Lite",
+   "list_price_inr": 17599,
+   "warranty_months": 12,
+   "launch_date": "2024-03-06"
+  },
+  {
+   "sku": "KH-RV-02",
+   "family": "Robot Vacuum",
+   "model_name": "Kestrel Robot Vacuum Pro",
+   "list_price_inr": 21999,
+   "warranty_months": 12,
+   "launch_date": "2024-01-27"
+  },
+  {
+   "sku": "KH-RV-03",
+   "family": "Robot Vacuum",
+   "model_name": "Kestrel Robot Vacuum Max",
+   "list_price_inr": 29698,
+   "warranty_months": 12,
+   "launch_date": "2023-10-26"
+  },
+  {
+   "sku": "KH-IC-01",
+   "family": "Induction Cooktop",
+   "model_name": "Kestrel Induction Cooktop Lite",
+   "list_price_inr": 2399,
+   "warranty_months": 12,
+   "launch_date": "2024-05-16"
+  },
+  {
+   "sku": "KH-IC-02",
+   "family": "Induction Cooktop",
+   "model_name": "Kestrel Induction Cooktop Pro",
+   "list_price_inr": 2999,
+   "warranty_months": 12,
+   "launch_date": "2023-11-09"
+  },
+  {
+   "sku": "KH-IC-03",
+   "family": "Induction Cooktop",
+   "model_name": "Kestrel Induction Cooktop Max",
+   "list_price_inr": 4048,
+   "warranty_months": 12,
+   "launch_date": "2025-01-28"
+  },
+  {
+   "sku": "KH-CF-01",
+   "family": "Ceiling Fan",
+   "model_name": "Kestrel Ceiling Fan Lite",
+   "list_price_inr": 2799,
+   "warranty_months": 24,
+   "launch_date": "2024-09-27"
+  },
+  {
+   "sku": "KH-CF-02",
+   "family": "Ceiling Fan",
+   "model_name": "Kestrel Ceiling Fan Pro",
+   "list_price_inr": 3499,
+   "warranty_months": 24,
+   "launch_date": "2023-10-15"
+  },
+  {
+   "sku": "KH-CF-03",
+   "family": "Ceiling Fan",
+   "model_name": "Kestrel Ceiling Fan Max",
+   "list_price_inr": 4723,
+   "warranty_months": 24,
+   "launch_date": "2024-10-12"
+  },
+  {
+   "sku": "KH-RH-01",
+   "family": "Room Heater",
+   "model_name": "Kestrel Room Heater Lite",
+   "list_price_inr": 1999,
+   "warranty_months": 12,
+   "launch_date": "2023-07-29"
+  },
+  {
+   "sku": "KH-RH-02",
+   "family": "Room Heater",
+   "model_name": "Kestrel Room Heater Pro",
+   "list_price_inr": 2499,
+   "warranty_months": 12,
+   "launch_date": "2024-02-21"
+  },
+  {
+   "sku": "KH-RH-03",
+   "family": "Room Heater",
+   "model_name": "Kestrel Room Heater Max",
+   "list_price_inr": 3373,
+   "warranty_months": 12,
+   "launch_date": "2024-12-23"
+  }
+ ]
+}

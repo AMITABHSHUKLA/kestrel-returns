@@ -1,0 +1,363 @@
+{
+  "rows_raw": 11155,
+  "rows_after_dedupe": 10504,
+  "base_rate": 0.1142,
+  "leak_check": {
+    "return_rate_when_pickup_scheduled": 0.918,
+    "return_rate_when_event_REVERSE_PICKUP": 1.0,
+    "test_rows_with_pickup": 0,
+    "test_event_values": {
+      "NONE": 1553,
+      "INSTALL_BOOKED": 543
+    }
+  },
+  "split": {
+    "train": "2025-04-01..2026-03-31 (8378)",
+    "valid": "2026-04-01..2026-06-30 (2126)"
+  },
+  "validation": {
+    "logistic": {
+      "auc": 0.7871,
+      "pr_auc": 0.4183,
+      "brier": 0.0845
+    },
+    "gbm": {
+      "auc": 0.7528,
+      "pr_auc": 0.3548,
+      "brier": 0.0895
+    },
+    "blend": {
+      "auc": 0.7759,
+      "pr_auc": 0.399,
+      "brier": 0.086
+    },
+    "rule_prior_return_or_cod": {
+      "auc": 0.6547
+    },
+    "always_ship": {
+      "accuracy": 0.8848
+    }
+  },
+  "chosen_model": "logistic",
+  "decision_table_valid_3m": [
+    {
+      "threshold": 0.05,
+      "flagged": 1342,
+      "flagged_pct": 63.1,
+      "returns_caught": 225,
+      "returns_total": 245,
+      "recall": 0.918,
+      "precision": 0.168,
+      "accuracy": 0.4652,
+      "call_net_saving_inr": 30172,
+      "hold_saving_if_zero_margin_inr": 31050,
+      "hold_good_orders_lost": 134.0
+    },
+    {
+      "threshold": 0.08,
+      "flagged": 949,
+      "flagged_pct": 44.6,
+      "returns_caught": 196,
+      "returns_total": 245,
+      "recall": 0.8,
+      "precision": 0.207,
+      "accuracy": 0.6228,
+      "call_net_saving_inr": 36185,
+      "hold_saving_if_zero_margin_inr": 27048,
+      "hold_good_orders_lost": 90.4
+    },
+    {
+      "threshold": 0.1118,
+      "flagged": 670,
+      "flagged_pct": 31.5,
+      "returns_caught": 169,
+      "returns_total": 245,
+      "recall": 0.69,
+      "precision": 0.252,
+      "accuracy": 0.7286,
+      "call_net_saving_inr": 37872,
+      "hold_saving_if_zero_margin_inr": 23322,
+      "hold_good_orders_lost": 60.1
+    },
+    {
+      "threshold": 0.15,
+      "flagged": 479,
+      "flagged_pct": 22.5,
+      "returns_caught": 142,
+      "returns_total": 245,
+      "recall": 0.58,
+      "precision": 0.296,
+      "accuracy": 0.793,
+      "call_net_saving_inr": 35600,
+      "hold_saving_if_zero_margin_inr": 19596,
+      "hold_good_orders_lost": 40.4
+    },
+    {
+      "threshold": 0.2,
+      "flagged": 319,
+      "flagged_pct": 15.0,
+      "returns_caught": 112,
+      "returns_total": 245,
+      "recall": 0.457,
+      "precision": 0.351,
+      "accuracy": 0.8401,
+      "call_net_saving_inr": 30725,
+      "hold_saving_if_zero_margin_inr": 15456,
+      "hold_good_orders_lost": 24.8
+    },
+    {
+      "threshold": 0.3,
+      "flagged": 177,
+      "flagged_pct": 8.3,
+      "returns_caught": 84,
+      "returns_total": 245,
+      "recall": 0.343,
+      "precision": 0.475,
+      "accuracy": 0.8805,
+      "call_net_saving_inr": 25845,
+      "hold_saving_if_zero_margin_inr": 11592,
+      "hold_good_orders_lost": 11.2
+    },
+    {
+      "threshold": 0.5,
+      "flagged": 53,
+      "flagged_pct": 2.5,
+      "returns_caught": 35,
+      "returns_total": 245,
+      "recall": 0.143,
+      "precision": 0.66,
+      "accuracy": 0.8928,
+      "call_net_saving_inr": 11702,
+      "hold_saving_if_zero_margin_inr": 4830,
+      "hold_good_orders_lost": 2.2
+    },
+    {
+      "threshold": 0.7,
+      "flagged": 17,
+      "flagged_pct": 0.8,
+      "returns_caught": 15,
+      "returns_total": 245,
+      "recall": 0.061,
+      "precision": 0.882,
+      "accuracy": 0.8909,
+      "call_net_saving_inr": 5272,
+      "hold_saving_if_zero_margin_inr": 2070,
+      "hold_good_orders_lost": 0.2
+    }
+  ],
+  "best_accuracy_any_threshold": 0.896,
+  "call_threshold": 0.1118,
+  "calibration_deciles": [
+    {
+      "decile": 1,
+      "n": 213,
+      "predicted": 0.015,
+      "actual": 0.009
+    },
+    {
+      "decile": 2,
+      "n": 213,
+      "predicted": 0.026,
+      "actual": 0.038
+    },
+    {
+      "decile": 3,
+      "n": 212,
+      "predicted": 0.037,
+      "actual": 0.024
+    },
+    {
+      "decile": 4,
+      "n": 213,
+      "predicted": 0.048,
+      "actual": 0.042
+    },
+    {
+      "decile": 5,
+      "n": 212,
+      "predicted": 0.062,
+      "actual": 0.075
+    },
+    {
+      "decile": 6,
+      "n": 213,
+      "predicted": 0.08,
+      "actual": 0.094
+    },
+    {
+      "decile": 7,
+      "n": 212,
+      "predicted": 0.103,
+      "actual": 0.094
+    },
+    {
+      "decile": 8,
+      "n": 213,
+      "predicted": 0.138,
+      "actual": 0.141
+    },
+    {
+      "decile": 9,
+      "n": 212,
+      "predicted": 0.202,
+      "actual": 0.184
+    },
+    {
+      "decile": 10,
+      "n": 213,
+      "predicted": 0.427,
+      "actual": 0.451
+    }
+  ],
+  "segments": [
+    {
+      "segment": "family=Air Fryer",
+      "n": 300,
+      "actual": 0.107,
+      "predicted": 0.131,
+      "auc": 0.866
+    },
+    {
+      "segment": "family=Ceiling Fan",
+      "n": 320,
+      "actual": 0.072,
+      "predicted": 0.067,
+      "auc": 0.81
+    },
+    {
+      "segment": "family=Induction Cooktop",
+      "n": 284,
+      "actual": 0.106,
+      "predicted": 0.081,
+      "auc": 0.809
+    },
+    {
+      "segment": "family=Mixer Grinder",
+      "n": 301,
+      "actual": 0.076,
+      "predicted": 0.071,
+      "auc": 0.769
+    },
+    {
+      "segment": "family=Robot Vacuum",
+      "n": 336,
+      "actual": 0.182,
+      "predicted": 0.189,
+      "auc": 0.715
+    },
+    {
+      "segment": "family=Room Heater",
+      "n": 316,
+      "actual": 0.133,
+      "predicted": 0.114,
+      "auc": 0.771
+    },
+    {
+      "segment": "family=Water Purifier",
+      "n": 269,
+      "actual": 0.126,
+      "predicted": 0.137,
+      "auc": 0.742
+    },
+    {
+      "segment": "payment_mode=cod",
+      "n": 655,
+      "actual": 0.198,
+      "predicted": 0.186,
+      "auc": 0.762
+    },
+    {
+      "segment": "payment_mode=emi",
+      "n": 268,
+      "actual": 0.112,
+      "predicted": 0.091,
+      "auc": 0.762
+    },
+    {
+      "segment": "payment_mode=prepaid_card",
+      "n": 442,
+      "actual": 0.081,
+      "predicted": 0.086,
+      "auc": 0.762
+    },
+    {
+      "segment": "payment_mode=prepaid_upi",
+      "n": 761,
+      "actual": 0.064,
+      "predicted": 0.076,
+      "auc": 0.748
+    },
+    {
+      "segment": "sales_channel=app",
+      "n": 706,
+      "actual": 0.12,
+      "predicted": 0.108,
+      "auc": 0.758
+    },
+    {
+      "segment": "sales_channel=marketplace",
+      "n": 569,
+      "actual": 0.128,
+      "predicted": 0.137,
+      "auc": 0.792
+    },
+    {
+      "segment": "sales_channel=partner_outlet",
+      "n": 269,
+      "actual": 0.097,
+      "predicted": 0.092,
+      "auc": 0.787
+    },
+    {
+      "segment": "sales_channel=web",
+      "n": 582,
+      "actual": 0.105,
+      "predicted": 0.107,
+      "auc": 0.817
+    },
+    {
+      "segment": "shield=0",
+      "n": 1648,
+      "actual": 0.089,
+      "predicted": 0.093,
+      "auc": 0.765
+    },
+    {
+      "segment": "shield=1",
+      "n": 478,
+      "actual": 0.205,
+      "predicted": 0.184,
+      "auc": 0.769
+    }
+  ],
+  "shield_share_of_call_list": 0.421,
+  "backtest": [
+    {
+      "test_window": "2025-10-01+3m",
+      "n": 2082,
+      "base_rate": 0.108,
+      "auc": 0.7697,
+      "call_net_saving_inr": 32918
+    },
+    {
+      "test_window": "2026-01-01+3m",
+      "n": 2126,
+      "base_rate": 0.116,
+      "auc": 0.7773,
+      "call_net_saving_inr": 36740
+    },
+    {
+      "test_window": "2026-04-01+3m",
+      "n": 2126,
+      "base_rate": 0.115,
+      "auc": 0.7871,
+      "call_net_saving_inr": 37872
+    }
+  ],
+  "test_scored": 2096,
+  "test_mean_score": 0.1189,
+  "test_flagged_for_call": 718,
+  "test_expected_returns": 249.2,
+  "test_expected_call_net_saving_inr": 39596,
+  "json_scorer_matches_sklearn": true
+}

@@ -1,0 +1,30 @@
+{
+  "grid_size": 36,
+  "cv": "TimeSeriesSplit(4) inside Apr-2025..Mar-2026",
+  "best_params": {
+    "rf__class_weight": null,
+    "rf__max_depth": 6,
+    "rf__max_features": 0.5,
+    "rf__min_samples_leaf": 10
+  },
+  "best_cv_auc": 0.7685,
+  "holdout_Apr_Jun_2026": {
+    "random_forest": {
+      "auc": 0.7645,
+      "pr_auc": 0.3713,
+      "brier": 0.0881
+    },
+    "logistic_chosen": {
+      "auc": 0.7871,
+      "pr_auc": 0.4183,
+      "brier": 0.0845
+    },
+    "rf_lr_blend": {
+      "auc": 0.7814
+    }
+  },
+  "call_net_saving_inr_at_11.2pct": {
+    "random_forest": 33745,
+    "logistic_chosen": 37872
+  }
+}

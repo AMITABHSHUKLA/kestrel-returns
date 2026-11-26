@@ -1,0 +1,14 @@
+# Client customer/order data must not go to a public repository (Kestrel ops policy v4.1 §10).
+# Only the non-personal reference files are committed.
+data/*
+!data/products.csv
+!data/sample_submission.csv
+*.csv
+!predictions.csv
+!data/products.csv
+!data/sample_submission.csv
+
+.venv/
+__pycache__/
+*.pyc
+drafts/
